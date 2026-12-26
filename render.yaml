@@ -1,0 +1,30 @@
+# Render Blueprint для почтового сервера Optiswagic.
+# Развернуть: https://render.com/deploy?repo=https://github.com/Swag1c/optiswagic-app
+# После входа через GitHub Render спросит SMTP_USER, SMTP_PASS и MAIL_FROM.
+services:
+  - type: web
+    name: optiswagic-mail
+    runtime: node
+    plan: free
+    region: frankfurt
+    rootDir: mail-server
+    buildCommand: "true"
+    startCommand: "node server.cjs"
+    healthCheckPath: /api/health
+    envVars:
+      - key: ALLOWED_ORIGINS
+        value: https://swag1c.github.io
+      - key: SMTP_HOST
+        value: smtp.gmail.com
+      - key: SMTP_PORT
+        value: "465"
+      - key: SMTP_SECURE
+        value: "true"
+      - key: MAIL_FROM_NAME
+        value: Optiswagic
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: MAIL_FROM
+        sync: false
