@@ -56,4 +56,10 @@ cargo build --release
 - `src/hardware.rs`, `src/theme.rs` — железо и оформление
 - `src/license.rs` — проверка лицензионного ключа
 
+## Почтовый сервер (код подтверждения для сайта)
+
+В папке `mail-server/` — сервер отправки кода на Gmail для входа на сайт (Node.js 18+, без зависимостей): `POST /api/send-code`, `POST /api/verify-code`, письмо с кодом уходит через Gmail SMTP или Brevo API. Настройка и тесты — в `mail-server/README.md`.
+
+Развернуть на бесплатном хостинге Render: [Deploy to Render](https://render.com/deploy?repo=https://github.com/Swag1c/optiswagic-app) (нужно указать `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`).
+
 © 2026 Swag1c
