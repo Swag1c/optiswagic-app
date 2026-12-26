@@ -1,0 +1,29 @@
+name: Mail server tests
+
+on:
+  push:
+    paths:
+      - "mail-server/**"
+      - ".github/workflows/mail-server.yml"
+  pull_request:
+    paths:
+      - "mail-server/**"
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mail-server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Тестовый сертификат для мок-SMTP
+        run: openssl req -x509 -newkey rsa:2048 -keyout key.pem -out cert.pem -days 2 -nodes -subj "/CN=localhost"
+      - name: Проверка синтаксиса
+        run: node --check server.cjs
+      - name: Тесты сервера
+        run: node test.cjs
